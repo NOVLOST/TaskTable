@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Кастомные классы для доски и модалок.
+  После `npm run build:css` они попадут в static/css/output.css.
+*/
+@layer components {
+  .board-scroll {
+    @apply overflow-auto border border-gray-200 rounded-lg bg-white;
+    max-height: calc(100vh - 180px);
+  }
+  .board { min-width: max-content; }
+
+  .board-header-row {
+    @apply flex sticky top-0 z-10 bg-gray-100 border-b border-gray-200;
+  }
+  .board-header-spacer { @apply w-14 flex-shrink-0; }
+  .board-day-header {
+    @apply flex-1 min-w-[160px] px-2 py-1 text-center text-xs font-semibold text-gray-700 border-l border-gray-200;
+  }
+
+  .board-body { @apply flex; }
+  .board-hours { @apply flex flex-col w-14 flex-shrink-0 bg-gray-50; }
+  .board-hour-label {
+    @apply h-16 px-1 text-xs text-gray-500 border-b border-gray-200 flex items-start justify-end;
+    padding-top: 0.25rem;
+  }
+  .board-days { @apply flex flex-1; }
+  .board-day { @apply relative flex-1 min-w-[160px] border-l border-gray-200; }
+  .board-day-cells { @apply flex flex-col; }
+  .board-day-cell {
+    @apply h-16 border-b border-gray-100 cursor-pointer transition-colors;
+  }
+  .board-day-cell:hover { @apply bg-blue-50; }
+  .board-day-tasks { @apply absolute inset-0 pointer-events-none; }
+
+  .task-block {
+    @apply absolute pointer-events-auto bg-blue-100 border-l-4 border-blue-500 rounded
+           px-1 py-0.5 text-xs text-blue-900 shadow-sm cursor-pointer overflow-hidden;
+  }
+  .task-block:hover { @apply bg-blue-200; }
+  .task-block-title { @apply font-medium truncate; }
+  .task-block-meta { @apply text-[10px] text-blue-700 truncate; }
+}

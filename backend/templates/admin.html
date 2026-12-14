@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Админ-панель{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto p-4">
+  <div class="flex items-center gap-2 border-b border-gray-200 mb-4">
+    <button type="button" class="tab-btn active" data-admin-tab="users">Пользователи</button>
+    <button type="button" class="tab-btn" data-admin-tab="sql">SQL</button>
+    <button type="button" class="tab-btn" data-admin-tab="logs">Логи</button>
+  </div>
+
+  <section id="admin-tab-users" class="admin-tab-content">
+    <div class="grid md:grid-cols-2 gap-4">
+      <div>
+        <h2 class="text-lg font-semibold mb-2">Пользователи</h2>
+        <div id="users-list" class="flex flex-col gap-2"></div>
+      </div>
+      <div>
+        <h2 class="text-lg font-semibold mb-2">Создать пользователя</h2>
+        <form id="user-create-form" class="flex flex-col gap-3 bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+          <div>
+            <label class="field-label" for="new-username">Имя пользователя</label>
+            <input id="new-username" name="username" type="text" required class="field-input" minlength="3">
+          </div>
+          <div>
+            <label class="field-label" for="new-password">Пароль</label>
+            <input id="new-password" name="password" type="password" required class="field-input" minlength="6">
+          </div>
+          <div>
+            <label class="field-label" for="new-role">Роль</label>
+            <select id="new-role" name="role" required class="field-input">
+              <option value="worker">worker</option>
+              <option value="manager">manager</option>
+              <option value="admin">admin</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Создать</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="admin-tab-sql" class="admin-tab-content hidden">
+    <h2 class="text-lg font-semibold mb-2">Выполнить SQL</h2>
+    <textarea id="sql-query" class="field-input font-mono text-sm" rows="6" placeholder="SELECT * FROM users;"></textarea>
+    <div class="flex items-center gap-2 mt-2">
+      <button type="button" id="btn-sql-run" class="btn btn-primary">Выполнить</button>
+      <span class="text-xs text-gray-500">Результат SELECT-запросов будет показан в таблице.</span>
+    </div>
+    <div id="sql-result" class="mt-4"></div>
+  </section>
+
+  <section id="admin-tab-logs" class="admin-tab-content hidden">
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="text-lg font-semibold">Логи</h2>
+      <button type="button" id="btn-logs-refresh" class="btn btn-ghost">Обновить</button>
+    </div>
+    <pre id="logs-output" class="log-box">Нажмите «Обновить», чтобы загрузить логи.</pre>
+  </section>
+</div>
+{% endblock %}

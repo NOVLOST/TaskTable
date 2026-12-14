@@ -1,0 +1,13 @@
+{
+  "name": "schedule-board-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Статика и сборка Tailwind для «Доски расписания задач сотрудников»",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./static/css/output.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./static/css/output.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}

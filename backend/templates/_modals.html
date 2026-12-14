@@ -1,0 +1,121 @@
+<template id="tpl-modal-task-view">
+  <div class="modal-overlay">
+    <div class="modal-panel max-w-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Просмотр задачи</h3>
+        <button type="button" class="modal-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <dl class="task-details">
+          <dt>Адрес</dt><dd data-field="address"></dd>
+          <dt>Описание</dt><dd data-field="description"></dd>
+          <dt>Дата</dt><dd data-field="date"></dd>
+          <dt>Время</dt><dd data-field="time"></dd>
+          <dt>Длительность</dt><dd data-field="duration"></dd>
+          <dt>Исполнитель</dt><dd data-field="assignee"></dd>
+        </dl>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-modal-task-form">
+  <div class="modal-overlay">
+    <div class="modal-panel max-w-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Задача</h3>
+        <button type="button" class="modal-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <form class="flex flex-col gap-3" novalidate>
+          <div>
+            <label class="field-label">Адрес</label>
+            <input name="address" type="text" required maxlength="200" class="field-input">
+          </div>
+          <div>
+            <label class="field-label">Описание</label>
+            <textarea name="description" required rows="3" class="field-input"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="field-label">Дата</label>
+              <input name="date" type="date" required class="field-input">
+            </div>
+            <div>
+              <label class="field-label">Начало</label>
+              <select name="start_time" required class="field-input"></select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="field-label">Длительность, ч</label>
+              <input name="duration_hours" type="number" min="1" max="12" step="1" required class="field-input">
+            </div>
+            <div>
+              <label class="field-label">Исполнитель</label>
+              <select name="assignee_id" class="field-input">
+                <option value="">— не назначен —</option>
+              </select>
+            </div>
+          </div>
+          <div class="error-box hidden" data-error></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-action="delete" style="display:none">Удалить</button>
+        <div class="flex-1"></div>
+        <button type="button" class="btn btn-secondary modal-close">Отмена</button>
+        <button type="button" class="btn btn-primary" data-action="save">Сохранить</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-modal-confirm">
+  <div class="modal-overlay">
+    <div class="modal-panel max-w-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" data-title>Подтверждение</h3>
+        <button type="button" class="modal-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <p data-message class="text-sm text-gray-700"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close">Отмена</button>
+        <button type="button" class="btn btn-danger" data-action="confirm">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-modal-change-password">
+  <div class="modal-overlay">
+    <div class="modal-panel max-w-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">Сменить пароль</h3>
+        <button type="button" class="modal-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <form class="flex flex-col gap-3" novalidate>
+          <div>
+            <label class="field-label">Текущий пароль</label>
+            <input name="current_password" type="password" required class="field-input" autocomplete="current-password">
+          </div>
+          <div>
+            <label class="field-label">Новый пароль</label>
+            <input name="new_password" type="password" required minlength="6" class="field-input" autocomplete="new-password">
+          </div>
+          <div class="error-box hidden" data-error></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close">Отмена</button>
+        <button type="button" class="btn btn-primary" data-action="save">Сохранить</button>
+      </div>
+    </div>
+  </div>
+</template>

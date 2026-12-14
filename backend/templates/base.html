@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token|default('') }}">
+  <title>{% block title %}Доска задач{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/output.css">
+</head>
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-900">
+
+  {% block header %}
+  <header class="bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="/" class="text-lg font-semibold text-gray-900">Доска задач</a>
+        <nav class="flex items-center gap-2">
+          <a href="/" class="nav-link">Доска</a>
+          {% if user and user.role == 'admin' %}
+            <a href="/admin" class="nav-link">Админ-панель</a>
+          {% endif %}
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        {% if user %}
+          <div class="text-sm text-gray-700">
+            <span class="font-medium">{{ user.username }}</span>
+            <span class="role-badge role-{{ user.role }}">{{ user.role }}</span>
+          </div>
+          <button type="button" id="btn-change-password" class="btn btn-ghost">Сменить пароль</button>
+          <button type="button" id="btn-logout" class="btn btn-ghost">Выйти</button>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  {% endblock %}
+
+  <main class="flex-1 min-h-0">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="fixed top-4 right-4 z-50 flex flex-col gap-2"></div>
+
+  {% include '_modals.html' %}
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

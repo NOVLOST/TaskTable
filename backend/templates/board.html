@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Доска задач{% endblock %}
+{% block content %}
+<div class="max-w-full mx-auto p-2">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div class="flex items-center gap-1 bg-gray-100 rounded-md p-1">
+      <button type="button" id="btn-week-current" class="tab-btn active">Текущая неделя</button>
+      <button type="button" id="btn-week-next" class="tab-btn">Следующая неделя</button>
+    </div>
+    <div class="flex items-center gap-2" id="filter-wrap" style="display:none">
+      <label for="filter-assignee" class="text-sm text-gray-700">Сотрудник:</label>
+      <select id="filter-assignee" class="field-input" style="width:auto">
+        <option value="all">Все</option>
+      </select>
+    </div>
+  </div>
+  <div id="board" class="board-scroll"></div>
+</div>
+{% endblock %}
